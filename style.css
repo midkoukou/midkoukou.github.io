@@ -1,0 +1,78 @@
+/* Kelma's site: the app's paper and juniper ink, set in New York. */
+:root {
+  --paper: #F2EDE3;
+  --bone: #E7E5DF;
+  --ink: #24493F;
+  --ink-deep: #16302A;
+  --text: #2A2E2C;
+  --muted: #5E6662;
+  --saffron: #E9B44C;
+  --saffron-deep: #8F6216;
+  --serif: "New York", ui-serif, "Iowan Old Style", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 19px/1.65 var(--serif);
+}
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--saffron-deep); }
+a:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; border-radius: 2px; }
+
+/* The dyed band: the page soaked in juniper ink, with a wet wavy edge – the app icon's idea. */
+.dyed {
+  position: relative;
+  background: radial-gradient(120% 140% at 20% 0%, #2F5A4E 0%, var(--ink) 45%, var(--ink-deep) 100%);
+  color: var(--paper);
+  padding: 56px 24px 92px;
+}
+.dyed::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 48px;
+  background: var(--paper);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 48' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C 140 6, 260 30, 420 18 S 700 4, 860 22 S 1080 38, 1200 26 L1200 48 L0 48 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 48' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C 140 6, 260 30, 420 18 S 700 4, 860 22 S 1080 38, 1200 26 L1200 48 L0 48 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.wrap { max-width: 680px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.brand img { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.brand span { font: 600 22px/1 var(--serif); letter-spacing: .01em; }
+.brand span b { color: var(--saffron); font-weight: 600; }
+.dyed h1 { font: 600 clamp(36px, 6vw, 52px)/1.1 var(--serif); margin: 44px 0 12px; letter-spacing: -.01em; }
+.dyed p.lede { margin: 0; font-size: 21px; opacity: .88; max-width: 34em; }
+
+main { padding: 28px 24px 64px; }
+h2 { font: 600 26px/1.25 var(--serif); color: var(--ink); margin: 44px 0 10px; }
+h3 { font: 600 19px/1.35 var(--sans); margin: 28px 0 6px; color: var(--text); }
+p, li { max-width: 36em; }
+ul { padding-left: 1.2em; }
+li { margin: 6px 0; }
+.note { font: 15px/1.6 var(--sans); color: var(--muted); }
+.card {
+  background: var(--bone);
+  border-left: 4px solid var(--saffron);
+  padding: 16px 20px; margin: 20px 0;
+  border-radius: 0 10px 10px 0;
+}
+.card p { margin: 0; }
+nav.links { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 22px; font: 16px/1.4 var(--sans); }
+nav.links a { color: var(--paper); opacity: .9; }
+nav.links a:hover { color: var(--saffron); }
+footer { border-top: 1px solid #D8D2C4; padding: 24px; font: 14px/1.6 var(--sans); color: var(--muted); }
+footer .wrap { display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; }
+footer a { color: var(--muted); }
+@media (max-width: 520px) {
+  body { font-size: 18px; }
+  .dyed { padding: 40px 20px 80px; }
+  main { padding: 20px 20px 48px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #15191A; --bone: #20262A; --text: #E8E3D8; --muted: #A3A9A5; --ink: #9CC7B8; }
+  .dyed { background: radial-gradient(120% 140% at 20% 0%, #2F5A4E 0%, #24493F 45%, #16302A 100%); }
+  .dyed, nav.links a { color: #F2EDE3; }
+  footer { border-color: #2C3337; }
+}
